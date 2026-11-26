@@ -18,28 +18,8 @@ public class HeadServlet extends HttpServlet {
 
         out.println("<head>");
         out.println("<meta charset='UTF-8'>");
-        out.println("<meta name='viewport' content='width=device-width, initial-scale=1'>");
-        out.println("<title>" + FormServlet.escapeHtml(title == null ? "HTML Forms" : title) + "</title>");
-        out.println("""
-                <style>
-                    body {
-                        margin: 0;
-                        padding: 2rem;
-                        font-family: Arial, sans-serif;
-                        background: #f4f6f8;
-                        color: #202b38;
-                    }
-                    main {
-                        max-width: 40rem;
-                        margin: 2rem auto;
-                        padding: 2rem;
-                        background: white;
-                        border-radius: 0.5rem;
-                    }
-                    h1 { overflow-wrap: anywhere; }
-                    a { color: #185abc; }
-                </style>
-                """);
+        out.println("<title>" + FormServlet.escapeHtml(title) + "</title>");
+        out.println("<style>body { font-family: Arial, sans-serif; }</style>");
         out.println("</head>");
     }
 }

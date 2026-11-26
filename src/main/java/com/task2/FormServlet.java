@@ -37,20 +37,18 @@ public class FormServlet extends HttpServlet {
         request.getRequestDispatcher("/head").include(request, response);
 
         out.println("<body>");
-        out.println("<main>");
-        out.println("<h1>Hello, " + escapeHtml(name == null || name.isBlank() ? "Guest" : name) + "!</h1>");
+        out.println("<h1>Hello, " + escapeHtml(name) + "!</h1>");
         out.println("<p>HTTP method: " + method + "</p>");
-        out.println("<a href='index.html'>Back to forms</a>");
-        out.println("</main>");
         out.println("</body>");
         out.println("</html>");
     }
 
     static String escapeHtml(String value) {
+        if (value == null) {
+            return "";
+        }
         return value.replace("&", "&amp;")
                 .replace("<", "&lt;")
-                .replace(">", "&gt;")
-                .replace("\"", "&quot;")
-                .replace("'", "&#39;");
+                .replace(">", "&gt;");
     }
 }
